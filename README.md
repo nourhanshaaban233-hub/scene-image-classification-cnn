@@ -27,9 +27,12 @@ I compared four modelling strategies on 150×150 RGB images, with an 80/20 train
 | 3 | `03_cnn_end_to_end_pipeline` | **Custom residual CNN** (Keras functional API) | Built from scratch with skip connections; full pipeline from image loading to predictions on unseen test images |
 | 4 | `04_xception_and_hyperparameter_search` | **Xception** (ImageNet) + BatchNorm dense head | Deeper pretrained backbone, plus a search grid over dropout, batch size, epochs and neurons |
 
+📖 **[Experiment guide](notebooks/README.md):** the architecture, training recipe and result of each notebook.
+
 ## Architecture
 
 ```mermaid
+%%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
 flowchart LR
     A[Scene images<br/>6 classes] --> B[Resize 150×150<br/>rescale 1/255]
     B --> C{Backbone}
@@ -40,6 +43,20 @@ flowchart LR
     F --> G[Softmax · 6 classes]
     G --> H[Early stopping<br/>+ ReduceLROnPlateau]
     H --> I[Predictions on<br/>competition test set]
+    classDef c0 fill:#D7F2EE,stroke:#0A7D70,stroke-width:1.5px,color:#053B35
+    class A,H c0
+    classDef c1 fill:#E4E1FA,stroke:#5A48C2,stroke-width:1.5px,color:#2A1F72
+    class B,I c1
+    classDef c2 fill:#FCE3DA,stroke:#E07A5F,stroke-width:1.5px,color:#6B2A17
+    class C c2
+    classDef c3 fill:#DCEBFB,stroke:#2C62A0,stroke-width:1.5px,color:#12345C
+    class D c3
+    classDef c4 fill:#FDF1D2,stroke:#C98A0B,stroke-width:1.5px,color:#5C3E00
+    class E c4
+    classDef c5 fill:#FBE0EC,stroke:#C2477D,stroke-width:1.5px,color:#5E1638
+    class F c5
+    classDef c6 fill:#E2F4D8,stroke:#4C8A2B,stroke-width:1.5px,color:#24451A
+    class G c6
 ```
 
 ## Results (from the notebooks)
