@@ -1,4 +1,4 @@
-# 🏔️ Scene Classification · Sprints AI & ML Competition 2022
+﻿# 🏔️ Scene Classification · Sprints AI & ML Competition 2022
 
 **🏆 6th place** in the Sprints AI & ML Summer Program Kaggle competition (Jul–Oct 2022).
 
@@ -54,8 +54,8 @@ flowchart LR
 ## How to run
 
 ```bash
-git clone https://github.com/nourhanshaaban233-hub/sprints-scene-classification.git
-cd sprints-scene-classification
+git clone https://github.com/nourhanshaaban233-hub/scene-image-classification-cnn.git
+cd scene-image-classification-cnn
 pip install -r requirements.txt
 jupyter lab notebooks/
 ```
