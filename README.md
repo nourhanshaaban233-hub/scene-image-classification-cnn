@@ -10,7 +10,7 @@ Classify natural and urban scenes into **6 classes** (buildings, forest, glacier
 ![Task](https://img.shields.io/badge/Task-Image%20Classification-5A48C2)
 
 <p align="center">
-  <img src="assets/01_vgg16_transfer_learning_c006.png" width="60%" alt="One sample image from each of the 6 scene classes">
+  <img src="assets/sample-images-per-class.png" width="60%" alt="One sample image from each of the 6 scene classes">
 </p>
 <p align="center"><sub>One training image per class</sub></p>
 
