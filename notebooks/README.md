@@ -2,9 +2,7 @@
 
 Four experiments behind the **6th-place** finish in the Sprints AI & ML Kaggle competition. Each notebook tests one idea; this page explains what each one does, how it's built and what it scored.
 
-![Keras](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-CNN-FF6F00?logo=tensorflow&logoColor=white)
-![Images](https://img.shields.io/badge/Input-150×150%20RGB-2C62A0)
-![Classes](https://img.shields.io/badge/Classes-6-5A48C2)
+*Python, TensorFlow, Keras · 150×150 photos, six types*
 
 ---
 

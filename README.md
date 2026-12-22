@@ -1,24 +1,35 @@
-﻿# 🏔️ Scene Classification · Sprints AI & ML Competition 2022
+# 🏔️ Scene Classification: What Is in This Photo?
 
-**🏆 6th place** in the Sprints AI & ML Summer Program Kaggle competition (Jul–Oct 2022).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="A model sorts landscape photos into six types. One example photo of each type: buildings, forest, glacier, mountain, sea and street. 6th place in the Sprints AI competition. 86% of unseen photos correct.">
+</picture>
 
-Classify natural and urban scenes into **6 classes** (buildings, forest, glacier, mountain, sea, street) using transfer learning and a custom residual CNN.
+A model looks at a photo and says whether it shows buildings, a forest, a glacier, a mountain, the sea or a street. Built for the Sprints AI and ML summer program competition on Kaggle, where it finished **6th**.
 
-![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-CNN-FF6F00?logo=tensorflow&logoColor=white)
-![Kaggle](https://img.shields.io/badge/Kaggle-Competition-20BEFF?logo=kaggle&logoColor=white)
-![Task](https://img.shields.io/badge/Task-Image%20Classification-5A48C2)
+- **Problem:** Some scenes look alike, such as glaciers and mountains, and the photos are small (150×150 pixels).
+- **What I did:** Compared four models: three that already learned from millions of photos, and one built from scratch.
+- **Result:** 6th place. The model built from scratch names 86% of photos it had never seen correctly.
 
-<p align="center">
-  <img src="assets/sample-images-per-class.png" width="60%" alt="One sample image from each of the 6 scene classes">
-</p>
-<p align="center"><sub>One training image per class</sub></p>
+**[Open the best notebook](notebooks/03_cnn_end_to_end_pipeline.ipynb)** · **[Compare the four experiments](notebooks/README.md)** · [Run it yourself](#how-to-run)
+
+*Python, TensorFlow, Keras · Sprints AI and ML Summer Program, July to October 2022*
 
 ---
 
-## Approach
+## Results in detail
 
-I compared four modelling strategies on 150×150 RGB images, with an 80/20 train/validation split, early stopping and learning-rate reduction on plateau.
+| Model | Tested on | Accuracy |
+|---|---|---|
+| **Residual CNN, built from scratch** | **About 2,800 photos kept aside** | **0.86** |
+| ResNet50 | Validation photos | 0.73 |
+| VGG16, fine-tuned | Its own training photos | 0.91 |
+
+VGG16's 0.91 is not comparable with the others: it was measured on photos the model had already seen.
+
+## The four experiments
+
+All models use 150×150 RGB images, with an 80/20 train/validation split, early stopping and learning-rate reduction on plateau.
 
 | # | Notebook | Model | Idea |
 |---|---|---|---|
@@ -29,7 +40,7 @@ I compared four modelling strategies on 150×150 RGB images, with an 80/20 train
 
 📖 **[Experiment guide](notebooks/README.md):** the architecture, training recipe and result of each notebook.
 
-## Architecture
+## How it works
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','htmlLabels':true},'themeVariables':{'fontFamily':'Segoe UI, Inter, Helvetica, Arial, sans-serif','fontSize':'14px','primaryColor':'#D7F2EE','primaryBorderColor':'#0A7D70','primaryTextColor':'#053B35','secondaryColor':'#E4E1FA','secondaryBorderColor':'#5A48C2','secondaryTextColor':'#2A1F72','tertiaryColor':'#FDF1D2','tertiaryBorderColor':'#C98A0B','tertiaryTextColor':'#5C3E00','lineColor':'#7A8BA0','clusterBkg':'#F4F7FB','clusterBorder':'#B8C4D6','edgeLabelBackground':'#FFFFFF','actorBkg':'#D7F2EE','actorBorder':'#0A7D70','actorTextColor':'#053B35','signalColor':'#5A6B80','noteBkgColor':'#FDF1D2','noteBorderColor':'#C98A0B','labelBoxBkgColor':'#E4E1FA','cScale0':'#0A7D70','cScale1':'#5A48C2','cScale2':'#E07A5F','cScale3':'#2C62A0','cScale4':'#C98A0B','cScale5':'#C2477D','cScale6':'#4C8A2B','cScale7':'#0E9AA7','cScaleLabel0':'#ffffff','cScaleLabel1':'#ffffff','cScaleLabel2':'#ffffff','cScaleLabel3':'#ffffff','cScaleLabel4':'#ffffff','cScaleLabel5':'#ffffff','cScaleLabel6':'#ffffff','cScaleLabel7':'#ffffff'}}}%%
@@ -59,14 +70,11 @@ flowchart LR
     class G c6
 ```
 
-## Results (from the notebooks)
+## What I learned
 
-| Model | Metric | Score |
-|---|---|---|
-| VGG16, fine-tuned | Training accuracy | 0.91 |
-| Custom residual CNN | Accuracy on the held-out split | **0.86** |
-| ResNet50 | Validation accuracy | 0.73 |
-| Competition | Leaderboard | **6th place** |
+- Fine-tuning only the top convolutional block of a pretrained network gives large gains over training the head alone.
+- A small residual CNN trained from scratch can compete with heavier pretrained models on 150×150 images.
+- Early stopping with `restore_best_weights` and learning-rate decay keeps validation accuracy stable.
 
 ## How to run
 
@@ -79,12 +87,6 @@ jupyter lab notebooks/
 
 The notebooks were run on Kaggle. Set `train_path` and `test_path` to your copy of the competition data (`Scenes training set`, `Scenes testing test`).
 
-## What I learned
-
-- Fine-tuning only the top convolutional block of a pretrained network gives large gains over training the head alone.
-- A small residual CNN trained from scratch can compete with heavier pretrained models on 150×150 images.
-- Early stopping with `restore_best_weights` and learning-rate decay keeps validation accuracy stable.
-
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)
