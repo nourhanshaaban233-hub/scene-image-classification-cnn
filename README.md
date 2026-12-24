@@ -1,9 +1,11 @@
 # 🏔️ Scene Classification: What Is in This Photo?
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="A model sorts landscape photos into six types. One example photo of each type: buildings, forest, glacier, mountain, sea and street. 6th place in the Sprints AI competition. 86% of unseen photos correct.">
+  <img src="assets/overview-light.svg" width="480" alt="A model sorts landscape photos into six types. One example photo of each type: buildings, forest, glacier, mountain, sea and street. 6th place in the Sprints AI competition. 86% of unseen photos correct.">
 </picture>
+</p>
 
 A model looks at a photo and says whether it shows buildings, a forest, a glacier, a mountain, the sea or a street. Built for the Sprints AI and ML summer program competition on Kaggle, where it finished **6th**.
 
